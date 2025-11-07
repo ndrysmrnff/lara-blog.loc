@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 // ==================== ГЛАВНАЯ СТРАНИЦА ====================
@@ -52,6 +53,7 @@ Route::get('/', function () {
                     <li><a href="/">Главная</a></li>
                     <li><a href="/about">О нас</a></li>
                     <li><a href="/contact">Контакты</a></li>
+                    <li><a href="/posts">Статьи</a></li>
                 </ul>
             </div>
         </nav>
@@ -172,6 +174,7 @@ Route::get('/about', function () {
                     <li><a href="/">Главная</a></li>
                     <li><a href="/about">О нас</a></li>
                     <li><a href="/contact">Контакты</a></li>
+                    <li><a href="/posts">Статьи</a></li>
                 </ul>
             </div>
         </nav>
@@ -254,4 +257,8 @@ Route::get('/debug', function () {
         'db_connection' => config('database.default'),
         'routes_working' => true
     ];
-}); 
+});
+
+// ==================== МАРШРУТЫ ДЛЯ СТАТЕЙ ====================
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
